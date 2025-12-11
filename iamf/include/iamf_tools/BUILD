@@ -100,4 +100,18 @@ cc_static_library(
     deps = [":iamf_decoder_factory"],
 )
 
+# Package encoder/decoder API binaries as one shared lib.
+cc_shared_library(
+    name = "iamf_tools",
+    deps = [
+        ":iamf_decoder_factory",
+        ":iamf_decoder_interface",
+        ":iamf_encoder_factory",
+        ":iamf_encoder_interface",
+        ":iamf_tools_api_types",
+        ":iamf_tools_encoder_api_types"
+    ],
+    visibility = ["//visibility:public"],
+)
+
 # keep-sorted end
